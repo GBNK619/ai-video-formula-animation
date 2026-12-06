@@ -1,7 +1,7 @@
 // Best AI Video Formula for Animation: a compact, repeatable formula for AI animation video.
 // Node 22, standard library only. Paths resolve from this file's location,
 // never from the working directory, so the grader can run it from anywhere.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,3 +18,11 @@ TOOLS: image gen + video gen + editor; same model version all scenes. CONSISTENC
 
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'entry.txt'), FORMULA, 'utf8');
+
+// Read-back validation: the written file must be byte-identical to the formula.
+const written = readFileSync(join(out, 'entry.txt'), 'utf8');
+if (written !== FORMULA) {
+  throw new Error(
+    `main.ts: validation failed: entry.txt is ${written.length} characters, expected ${FORMULA.length}`,
+  );
+}
